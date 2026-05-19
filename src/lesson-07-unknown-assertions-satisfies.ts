@@ -10,11 +10,12 @@ type StatusMetadata = {
   rank: number;
 };
 
+// TODO: Lesson 7 - use satisfies so metadata is checked without hiding specific values.
 const STATUS_METADATA = {
   todo: { label: "To do", rank: 1 },
   doing: { label: "Doing", rank: 2 },
   done: { label: "Done", rank: 3 }
-} satisfies Record<ImportedStatus, StatusMetadata>;
+} as Record<ImportedStatus, StatusMetadata>;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -25,17 +26,23 @@ function isImportedStatus(value: unknown): value is ImportedStatus {
 }
 
 export function parseImportedTask(value: unknown): ImportedTask | null {
-  if (!isRecord(value)) {
+  // TODO: Lesson 7 - narrow unknown input before reading fields instead of asserting broadly.
+  const maybeTask = value as Partial<ImportedTask>;
+
+  if (!isRecord(maybeTask)) {
     return null;
   }
 
-  if (typeof value.title !== "string" || !isImportedStatus(value.status)) {
+  if (
+    typeof maybeTask.title !== "string" ||
+    !isImportedStatus(maybeTask.status)
+  ) {
     return null;
   }
 
   return {
-    title: value.title,
-    status: value.status
+    title: maybeTask.title,
+    status: maybeTask.status
   };
 }
 

@@ -12,10 +12,11 @@ export type UserSummary = Identifiable & {
   role: "owner" | "member";
 };
 
-export function findById<T extends Identifiable>(
-  items: T[],
+// TODO: Lesson 1 - make this helper generic so it preserves the concrete item type.
+export function findById(
+  items: Identifiable[],
   id: string
-): T | undefined {
+): Identifiable | undefined {
   return items.find((item) => item.id === id);
 }
 

@@ -8,14 +8,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function isTaskDraft(value: unknown): value is TaskDraft {
+  // TODO: Lesson 3 - prove each required field before returning true.
   if (!isRecord(value)) {
     return false;
   }
 
-  return (
-    typeof value.title === "string" &&
-    ["low", "medium", "high"].includes(String(value.priority))
-  );
+  return typeof value.title === "string";
 }
 
 export function normalizeTaskDraft(value: unknown): TaskDraft | null {

@@ -1,6 +1,7 @@
-export const PRIORITY_OPTIONS = ["low", "medium", "high"] as const;
+// TODO: Lesson 8 - make this option list immutable and derive Priority from it.
+export const PRIORITY_OPTIONS = ["low", "medium", "high"];
 
-export type Priority = (typeof PRIORITY_OPTIONS)[number];
+export type Priority = "low" | "medium" | "high";
 
 export type PriorityMetadata = Readonly<{
   label: string;

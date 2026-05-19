@@ -5,16 +5,19 @@ export type ProjectSummary = {
   isArchived: boolean;
 };
 
-export function getField<T, K extends keyof T>(item: T, key: K): T[K] {
-  return item[key];
+// TODO: Lesson 6 - make this helper key-safe with keyof and indexed access types.
+export function getField<T>(item: T, key: string): unknown {
+  return item[key as keyof T];
 }
 
-export type FieldMetadata<T> = {
-  [K in keyof T]: {
+// TODO: Lesson 6 - derive field names from the source type instead of accepting any string.
+export type FieldMetadata<T> = Record<
+  string | Extract<keyof T, string>,
+  {
     label: string;
     sortable: boolean;
-  };
-};
+  }
+>;
 
 export const projectFieldMetadata: FieldMetadata<ProjectSummary> = {
   id: { label: "ID", sortable: false },

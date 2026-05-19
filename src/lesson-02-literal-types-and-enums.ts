@@ -5,7 +5,8 @@ export type StatusMetadata = {
   color: "gray" | "green" | "slate";
 };
 
-export const STATUS_METADATA: Record<ArticleStatus, StatusMetadata> = {
+// TODO: Lesson 2 - tie this metadata object to ArticleStatus so every status is covered.
+export const STATUS_METADATA: Record<string, StatusMetadata> = {
   draft: {
     label: "Draft",
     color: "gray"

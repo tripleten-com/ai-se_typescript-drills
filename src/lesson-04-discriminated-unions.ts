@@ -1,8 +1,8 @@
 export type RequestState<T> =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "success"; data: T }
-  | { status: "error"; message: string };
+  // TODO: Lesson 4 - add the success and error variants needed by the formatter.
+  | { status: "success"; data: T };
 
 export function formatRequestState<T>(state: RequestState<T>): string {
   switch (state.status) {
@@ -12,8 +12,6 @@ export function formatRequestState<T>(state: RequestState<T>): string {
       return "Loading";
     case "success":
       return "Loaded";
-    case "error":
-      return state.message;
     default: {
       const exhaustiveCheck: never = state;
       return exhaustiveCheck;

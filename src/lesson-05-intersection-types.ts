@@ -8,7 +8,8 @@ export type AuditFields = {
   updatedAt: string;
 };
 
-export type EnrichedItem = Item & AuditFields;
+// TODO: Lesson 5 - replace this union with the intersection required for an enriched item.
+export type EnrichedItem = Item | AuditFields;
 
 export function enrichItem(item: Item, timestamp: string): EnrichedItem {
   return {
