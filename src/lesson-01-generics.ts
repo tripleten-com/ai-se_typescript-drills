@@ -2,30 +2,31 @@ type Identifiable = {
   id: string;
 };
 
-export type Article = Identifiable & {
+export type Article = {
+  id: string;
   title: string;
-  status: "draft" | "published";
+  isPublished: boolean;
 };
 
-export type UserSummary = Identifiable & {
+export type UserSummary = {
+  id: string;
   name: string;
-  role: "owner" | "member";
+  role: string;
 };
 
-export function findById<T extends Identifiable>(
-  items: T[],
-  id: string
-): T | undefined {
+// TODO: Lesson 1 - make this helper generic so it preserves the concrete item type.
+export function findById(
+  items: Identifiable[],
+  id: string,
+): Identifiable | undefined {
   return items.find((item) => item.id === id);
 }
 
 const articles: Article[] = [
-  { id: "a1", title: "TypeScript Contracts", status: "draft" }
+  { id: "a1", title: "TypeScript Contracts", isPublished: false },
 ];
 
-const users: UserSummary[] = [
-  { id: "u1", name: "Avery", role: "owner" }
-];
+const users: UserSummary[] = [{ id: "u1", name: "Avery", role: "owner" }];
 
 export const selectedArticle = findById(articles, "a1");
 export const selectedUser = findById(users, "u1");

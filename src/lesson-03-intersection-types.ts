@@ -8,17 +8,20 @@ export type AuditFields = {
   updatedAt: string;
 };
 
-export type EnrichedItem = Item & AuditFields;
+// TODO: Lesson 5 - replace this union with the intersection required for an enriched item.
+export type EnrichedItem = Item | AuditFields;
 
 export function enrichItem(item: Item, timestamp: string): EnrichedItem {
   return {
     ...item,
     createdAt: timestamp,
-    updatedAt: timestamp
+    updatedAt: timestamp,
   };
 }
 
 export const enrichedExample = enrichItem(
   { id: "item-1", title: "Planning note" },
-  "2026-05-19T12:00:00.000Z"
+  "2026-05-19T12:00:00.000Z",
 );
+
+console.log(enrichedExample.title);
