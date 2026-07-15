@@ -5,9 +5,18 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "test:l1": "node tests/lesson-01.js",
+    "test:l2": "node tests/lesson-02.js",
+    "test:l3": "node tests/lesson-03.js",
+    "test:l4": "node tests/lesson-04.js",
+    "test:l5": "node tests/lesson-05.js",
+    "test:l6": "node tests/lesson-06.js",
+    "test:l7": "node tests/lesson-07.js"
   },
   "devDependencies": {
+    "@babel/parser": "^8.0.4",
+    "esquery": "^1.7.0",
     "typescript": "^5.7.2"
   }
 }
