@@ -1,8 +1,6 @@
 # TypeScript Drills
 
-TypeScript Drills is a small standalone practice project for Sprint 10 Chapter 1.
-
-Each file in `src/` corresponds to one Chapter 1 lesson. The project has no React, Express, database, or WorkspaceHub dependency. It exists so students can focus on advanced TypeScript syntax in isolation before applying those ideas in MERN code.
+TypeScript Drills is a small, standalone practice project for the Advanced TypeScript chapter in TripleTen's AI SE program. Each file in `src/` corresponds to a lesson in that chapter.
 
 ## Commands
 
@@ -10,3 +8,13 @@ Each file in `src/` corresponds to one Chapter 1 lesson. The project has no Reac
 npm install
 npm run typecheck
 ```
+
+## Tests
+
+Tests for each lesson can be run via `npm`:
+
+```
+npm run test:l1
+```
+
+Replace `1` with the number of the lesson.
